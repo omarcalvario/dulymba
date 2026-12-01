@@ -1,7 +1,7 @@
 # 003 — Make gallery and FAQ state changes reversible
 
-- **Status**: TODO
-- **Commit**: N/A — working directory is not a Git repository
+- **Status**: IN REVIEW — browser feel-check pending
+- **Commit**: 08e14d0
 - **Severity**: LOW
 - **Category**: Interruptibility; Missed opportunities
 - **Estimated scope**: 3 files, approximately 30 lines

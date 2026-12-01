@@ -1,13 +1,13 @@
 # Animation improvement plans
 
-Project: DULYMBA static website. The working directory is not a Git repository, so no commit hash is available.
+Project: DULYMBA static website. Base commit: `08e14d0`.
 
 | Plan | Title | Severity | Status |
 |---|---|---|---|
-| 001 | Refine repeated interaction motion | MEDIUM | TODO |
-| 002 | Add an accessible marquee pause control | MEDIUM | TODO |
-| 003 | Make gallery and FAQ state changes reversible | LOW | TODO |
-| 004 | Reduce decorative motion and unify feedback | LOW | TODO |
+| 001 | Refine repeated interaction motion | MEDIUM | IN REVIEW |
+| 002 | Add an accessible marquee pause control | MEDIUM | IN REVIEW |
+| 003 | Make gallery and FAQ state changes reversible | LOW | IN REVIEW |
+| 004 | Reduce decorative motion and unify feedback | LOW | IN REVIEW |
 
 ## Recommended order
 

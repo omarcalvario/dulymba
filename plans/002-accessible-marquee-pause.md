@@ -1,7 +1,7 @@
 # 002 — Add an accessible marquee pause control
 
-- **Status**: TODO
-- **Commit**: N/A — working directory is not a Git repository
+- **Status**: IN REVIEW — browser feel-check pending
+- **Commit**: 08e14d0
 - **Severity**: MEDIUM
 - **Category**: Accessibility; Purpose & frequency
 - **Estimated scope**: 3 files, approximately 25 lines

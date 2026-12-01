@@ -1,7 +1,7 @@
 # 001 — Refine repeated interaction motion
 
-- **Status**: TODO
-- **Commit**: N/A — working directory is not a Git repository
+- **Status**: IN REVIEW — browser feel-check pending
+- **Commit**: 08e14d0
 - **Severity**: MEDIUM
 - **Category**: Easing & duration; Accessibility; Performance
 - **Estimated scope**: 1 CSS file, approximately 20 lines

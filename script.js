@@ -4,10 +4,10 @@
 document.documentElement.classList.add('js');
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const reduceMotion = motionPreference.matches;
 const heroVideo = $('.hero-media video');
 if (heroVideo) {
-  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const syncHeroVideo = () => {
     if (motionPreference.matches) heroVideo.pause();
     else heroVideo.play().catch(() => {});
@@ -51,7 +51,7 @@ const PROJECTS = [
 /* ---------- Galería ---------- */
 const gallery = $('#gallery');
 gallery.innerHTML = PROJECTS.map((p, i) => `
-  <li class="g-item" data-c="${p.c}" style="animation-delay:${(i % 6) * 60}ms">
+  <li class="g-item is-visible" data-c="${p.c}">
     <button class="g-btn" type="button" data-i="${i}" aria-label="Ver proyecto: ${p.title}">
       <img src="assets/img/${p.img}" alt="${p.title}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async">
       <span class="g-cap"><span><small>${CATS[p.c]}</small><b>${p.title}</b></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
@@ -73,12 +73,40 @@ $$('#filters button').forEach(b => b.addEventListener('click', () => {
     visible = [];
     $$('.g-item').forEach((li, i) => {
       const show = f === 'all' || li.dataset.c === f;
-      li.hidden = !show;
-      if (show) { visible.push(i); li.style.animation = 'none'; li.offsetHeight; li.style.animation = ''; li.style.animationDelay = `${(visible.length - 1) * 60}ms`; }
+      if (li.filterTimer) clearTimeout(li.filterTimer);
+      if (show) {
+        li.hidden = false;
+        if (reduceMotion) li.classList.add('is-visible');
+        else {
+          li.classList.remove('is-visible');
+          li.filterTimer = setTimeout(() => { li.classList.add('is-visible'); }, 20);
+        }
+        visible.push(i);
+      } else {
+        li.classList.remove('is-visible');
+        li.filterTimer = setTimeout(() => { li.hidden = true; }, 200);
+      }
     });
   };
   apply();
 }));
+
+/* ---------- Pausa accesible del marquee ---------- */
+const marquee = $('.marquee'), marqueeTrack = $('.marquee-track'), marqueeToggle = $('.marquee-toggle');
+function syncMarqueeMotion() {
+  const reduced = motionPreference.matches;
+  marqueeToggle.hidden = reduced;
+  marqueeToggle.tabIndex = reduced ? -1 : 0;
+  marqueeTrack.classList.toggle('user-paused', marqueeToggle.getAttribute('aria-pressed') === 'true');
+}
+marqueeToggle.addEventListener('click', () => {
+  const paused = marqueeToggle.getAttribute('aria-pressed') !== 'true';
+  marqueeToggle.setAttribute('aria-pressed', String(paused));
+  marqueeToggle.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+  syncMarqueeMotion();
+});
+motionPreference.addEventListener?.('change', syncMarqueeMotion);
+syncMarqueeMotion();
 
 /* ---------- Lightbox ---------- */
 const lb = $('#lb'), lbImg = $('#lb-img');

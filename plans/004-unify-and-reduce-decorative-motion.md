@@ -1,7 +1,7 @@
 # 004 — Unify and reduce decorative motion
 
-- **Status**: TODO
-- **Commit**: N/A — working directory is not a Git repository
+- **Status**: IN REVIEW — browser feel-check pending
+- **Commit**: 08e14d0
 - **Severity**: LOW
 - **Category**: Easing & duration; Cohesion & tokens; Accessibility
 - **Estimated scope**: 1 CSS file, approximately 15 lines
