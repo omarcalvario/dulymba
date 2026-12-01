@@ -232,15 +232,55 @@ function updateSteps() {
 updateSteps();
 
 /* ---------- Contadores ---------- */
-const cio = new IntersectionObserver(entries => entries.forEach(en => {
-  if (!en.isIntersecting) return;
-  const el = en.target, to = +el.dataset.count; let n = 0;
-  if (reduceMotion) return;
-  el.textContent = '0';
-  const t = setInterval(() => { n++; el.textContent = n; if (n >= to) clearInterval(t); }, 180);
-  cio.unobserve(el);
-}), { threshold: .6 });
-$$('[data-count]').forEach(el => cio.observe(el));
+const facts = $('.facts');
+if (facts) {
+  const factsObserver = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const values = $$('dd', facts).map(el => {
+      const finalText = el.textContent.trim();
+      el.setAttribute('aria-label', finalText);
+      return { el, finalText };
+    });
+    factsObserver.unobserve(facts);
+    if (motionPreference.matches) return;
+
+    const duration = 1400;
+    const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ';
+    const lowercase = 'abcdefghijklmnopqrstuvwxyzáéíóúüñ';
+    const randomCharacter = character => {
+      if (/\d/.test(character)) return String(Math.floor(Math.random() * 10));
+      if (/[A-ZÁÉÍÓÚÜÑ]/.test(character)) return uppercase[Math.floor(Math.random() * uppercase.length)];
+      if (/[a-záéíóúüñ]/.test(character)) return lowercase[Math.floor(Math.random() * lowercase.length)];
+      return character;
+    };
+    values.forEach(({ el, finalText }) => {
+      let startTime = null;
+      let previousTime = 0;
+      const animate = now => {
+        if (motionPreference.matches) {
+          el.textContent = finalText;
+          return;
+        }
+        if (startTime === null) startTime = now;
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const interval = 30 + progress * 120;
+        if (elapsed - previousTime >= interval || progress === 1) {
+          previousTime = elapsed;
+          const settled = Math.floor(progress * finalText.length);
+          el.textContent = [...finalText].map((character, index) => {
+            if (/\s|[^\p{L}\d]/u.test(character) || index < settled) return character;
+            return randomCharacter(character);
+          }).join('');
+        }
+        if (progress < 1) requestAnimationFrame(animate);
+        else el.textContent = finalText;
+      };
+      requestAnimationFrame(animate);
+    });
+  }), { threshold: .6 });
+  factsObserver.observe(facts);
+}
 
 /* ---------- Formulario ---------- */
 const form = $('#form');
